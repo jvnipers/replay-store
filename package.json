@@ -1,0 +1,20 @@
+{
+  "name": "kz-replay-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTTP replay store for cs2kz servers",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "reindex": "node --env-file-if-exists=.env src/reindex.js",
+    "tokens": "node --env-file-if-exists=.env src/tokens.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.24.6",
+    "protobufjs": "^8.8.1"
+  },
+  "license": "MIT"
+}

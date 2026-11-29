@@ -1,0 +1,25 @@
+services:
+  replay-store:
+    build: .
+    container_name: replay-store
+    restart: unless-stopped
+    environment:
+      MAX_REPLAY_MB: ${MAX_REPLAY_MB:-512}
+      RETENTION: ${RETENTION:-false}
+      CS2KZ_DATABASE_URL: ${CS2KZ_DATABASE_URL:-}
+      MAX_RUNS_PER_GROUP: ${MAX_RUNS_PER_GROUP:-3}
+      MAX_JUMPS_PER_CATEGORY: ${MAX_JUMPS_PER_CATEGORY:-3}
+      MAX_MANUAL_SAVES: ${MAX_MANUAL_SAVES:-2}
+      ARCHIVE_RETENTION_MINUTES: ${ARCHIVE_RETENTION_MINUTES:-2880}
+    ports:
+      # TLS is left to a reverse proxy in front of it.
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - ./data:/data
+    # Lets open uploads finish; the plugin retries cut-off ones anyway.
+    stop_grace_period: 60s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
