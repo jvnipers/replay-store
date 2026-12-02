@@ -614,7 +614,11 @@ describe("reindex", () => {
       id(500),
       {
         bytes: Buffer.alloc(4),
-        header: { type: 2, timestamp: "0", run: { styles: [] } },
+        header: {
+          type: 2,
+          timestamp: "0",
+          run: { time: 0, numTeleports: 0, styles: [] },
+        },
       },
       null,
       0,

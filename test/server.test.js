@@ -24,11 +24,16 @@ function start(config) {
     delete env[name];
   }
   const dataDir = path.join(os.tmpdir(), "replay-store-never-created");
-  return spawnSync(process.execPath, [SERVER], {
-    env: { ...env, ...config, DATA_DIR: dataDir },
-    encoding: "utf8",
-    timeout: 10_000,
-  });
+  // Node 22 warns that node:sqlite is experimental, which would break the stderr checks.
+  return spawnSync(
+    process.execPath,
+    ["--disable-warning=ExperimentalWarning", SERVER],
+    {
+      env: { ...env, ...config, DATA_DIR: dataDir },
+      encoding: "utf8",
+      timeout: 10_000,
+    },
+  );
 }
 
 for (const [config, message] of [
