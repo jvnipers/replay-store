@@ -3,6 +3,10 @@ services:
     build: .
     container_name: replay-store
     restart: unless-stopped
+    # user "1000:1000"
+    # network_mode: "host"
+    stdin_open: true
+    tty: true
     environment:
       MAX_REPLAY_MB: ${MAX_REPLAY_MB:-512}
       RETENTION: ${RETENTION:-false}
